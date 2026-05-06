@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+</head>
+<body>
+
+    <div class="flash-area">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div>
+                    {% for m in messages %}
+                        <div class="flash" style="color: red;">{{ m }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+
+
+    {% block content %}{% endblock %}
+    
+</body>
+</html>
