@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Echov1- Create Post{% endblock %}
+
+
+{% block content %} 
+
+    <h2>Create Post</h2>
+
+    <form method="post">
+        {{ form.hidden_tag() }}
+
+        {{ form.caption.label }}
+        {{ form.caption }}
+        {% for e in form.caption.errors %} 
+            <div style="color:#b22;font-size:.85rem;">{{ e }}</div>
+        {% endfor %}
+
+        {{ form.media.label }}
+        {{ form.media }}
+        {% for e in form.media.errors %} 
+            <div style="color:#b22;font-size:.85rem;">{{ e }}</div>
+        {% endfor %}
+        <br>
+        <br>
+
+        {{ form.submit }}
+
+
+    </form>
+
+
+
+
+
+
+
+{% endblock %}
