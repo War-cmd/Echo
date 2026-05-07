@@ -7,7 +7,7 @@ from werkzeug.utils import secure_filename
 import uuid, os
 
 
-posts_bp = Blueprint("post", __name__)
+posts_bp = Blueprint("posts", __name__)
 
 
 @posts_bp.route("/post", methods=["GET", "POST"])
@@ -22,9 +22,9 @@ def post():
         filename = None
 
         if file:
-            filename =f"{uuid.uuid4()}_{secure_filename(file.filename)}"
+            filename = f"{uuid.uuid4()}_{secure_filename(file.filename)}"
             upload_path = os.path.join("static", "uploads", filename)
-            file.save(upload_path)
+            file.save(upload_path)  
 
         if filename is None and not caption.strip():
             flash("Atleast one thing should be added to make a valid post")

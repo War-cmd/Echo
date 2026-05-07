@@ -8,7 +8,7 @@ class User(db.Model, UserMixin):
     email = db.Column(db.String(120), unique=True, nullable=True)
     password_hash = db.Column(db.String(256), nullable=False)
 
-    posts = db.relationship('POST', backref='author', lazy=True)
+    posts = db.relationship('Post', backref='author', lazy=True)
 
 
 
@@ -18,6 +18,5 @@ class Post(db.Model):
     caption = db.Column(db.Text, nullable=True)
     media = db.Column(db.String, nullable=True)
 
-    user_id = db.Column(db.Integer. db.ForeignKey('users.id'))
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'))
 
-    
