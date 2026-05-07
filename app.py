@@ -14,6 +14,9 @@ def create_app():
     from auth import auth_bp
     app.register_blueprint(auth_bp)
 
+    from posts import posts_bp
+    app.register_blueprint(posts_bp)
+    
 
     @app.route("/")
     def home():

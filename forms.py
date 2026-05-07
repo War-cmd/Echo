@@ -18,3 +18,9 @@ class LoginForm(FlaskForm):
     password = PasswordField("Password", validators=[InputRequired(), Length(min=6)])
     submit = SubmitField("Login")
     
+
+
+class PostForm(FlaskForm):
+    caption = StringField("Captions", validators=[Optional(), Length(min=3)])
+    media = FileField("Media", validators=[Optional()])
+    submit = SubmitField("Post")
